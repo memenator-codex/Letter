@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Login</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-900 via-blue-900 to-slate-900">
+
+  <div class="bg-white/80 backdrop-blur-md p-8 rounded-xl shadow-2xl w-full max-w-md">
+
+    <h2 class="text-2xl font-bold text-center text-blue-900 mb-6">
+      Student Login
+    </h2>
+
+    <input id="studentName" placeholder="Student Name"
+      class="w-full p-3 border rounded mb-4">
+
+    <input id="usn" placeholder="USN / Roll Number"
+      class="w-full p-3 border rounded mb-6">
+
+    <button onclick="login()"
+      class="w-full bg-blue-900 text-white py-3 rounded-lg font-semibold hover:bg-blue-800 transition">
+      Login
+    </button>
+
+  </div>
+
+  <script>
+    function login() {
+      const name = document.getElementById("studentName").value.trim();
+      const usn = document.getElementById("usn").value.trim();
+
+      if (!name || !usn) {
+        alert("Please enter all details");
+        return;
+      }
+
+      // Save login data
+      localStorage.setItem("studentName", name);
+      localStorage.setItem("usn", usn);
+      localStorage.setItem("loggedIn", "true");
+
+      // Go to leave form
+      window.location.href = "form.html";
+    }
+  </script>
+
+</body>
+</html>

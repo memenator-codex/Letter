@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Normal Leave Letter</title>
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- html2canvas -->
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+</head>
+
+<body class="min-h-screen bg-gradient-to-br from-slate-900 via-blue-900 to-slate-900 flex items-center justify-center px-4">
+
+  <!-- Background blobs -->
+  <div class="absolute inset-0 opacity-10 pointer-events-none">
+    <div class="absolute top-20 left-20 w-72 h-72 bg-blue-500 rounded-full blur-3xl"></div>
+    <div class="absolute bottom-20 right-20 w-96 h-96 bg-indigo-500 rounded-full blur-3xl"></div>
+  </div>
+
+  <!-- Main Container -->
+  <div class="relative bg-white/50 backdrop-blur-md rounded-xl shadow-2xl w-full max-w-2xl p-8">
+
+
+    <h2 class="text-3xl font-bold text-center text-blue-900 mb-6">
+      Normal Leave Letter Generator
+    </h2>
+
+    <!-- TO -->
+    <h3 class="font-semibold text-blue-700 mb-2">TO</h3>
+    <select id="to" class="w-full p-2 border rounded mb-4">
+      <option value="">-- Select --</option>
+      <option>Principal</option>
+      <option>Administrator</option>
+      <option>HOD</option>
+      <option>Advisor</option>
+      <option>Mentor</option>
+    </select>
+
+    <!-- DATE -->
+    <h3 class="font-semibold text-blue-700 mb-2">DATE</h3>
+    <input type="date" id="date" class="w-full p-2 border rounded mb-4">
+
+    <!-- LEAVE DETAILS -->
+    <h3 class="font-semibold text-blue-700 mb-2">LEAVE DETAILS</h3>
+    <input type="date" id="startDate" class="w-full p-2 border rounded mb-2">
+    <input type="date" id="endDate" class="w-full p-2 border rounded mb-2">
+    <textarea id="reason" placeholder="Reason for Leave" class="w-full p-2 border rounded mb-4"></textarea>
+
+    <!-- FROM -->
+    <h3 class="font-semibold text-blue-700 mb-2">FROM</h3>
+    <input id="studentName" placeholder="Student Name" class="w-full p-2 border rounded mb-2">
+    <input id="usn" placeholder="USN / Roll Number" class="w-full p-2 border rounded mb-2">
+
+    <select id="sem" class="w-full p-2 border rounded mb-2">
+      <option value="">-- Select Semester --</option>
+      <option>I</option><option>II</option><option>III</option><option>IV</option>
+      <option>V</option><option>VI</option><option>VII</option><option>VIII</option>
+    </select>
+
+    <select id="branch" class="w-full p-2 border rounded mb-6">
+      <option value="">-- Select Branch --</option>
+      <option>CSE</option>
+      <option>CSE IOT</option>
+      <option>CSE DS</option>
+      <option>CSE AIML</option>
+      <option>ISE</option>
+      <option>ME</option>
+      <option>ECE</option>
+      <option>EEE</option>
+    </select>
+
+    <!-- Generate Button -->
+    <button onclick="generateLetter()"
+      class="w-full bg-blue-900 text-white py-3 rounded-lg font-semibold
+             hover:bg-blue-800 transition shadow-lg">
+      Generate Letter
+    </button>
+
+    <!-- Letter Output -->
+    <div id="letterWrapper" class="relative mt-8 hidden">
+      <button onclick="downloadImage()"
+        class="absolute top-2 right-2 text-blue-700 text-xl" title="Download">
+        📤
+      </button>
+
+      <div id="letterBox"
+        class="border border-black p-6 text-sm whitespace-pre-line bg-white">
+      </div>
+    </div>
+
+  </div>
+
+  <!-- SCRIPT (UNCHANGED LOGIC) -->
+  <script>
+    function generateLetter() {
+      let toVal = document.getElementById("to").value;
+      let dateVal = document.getElementById("date").value;
+      let sDate = document.getElementById("startDate").value;
+      let eDate = document.getElementById("endDate").value;
+      let reasonVal = document.getElementById("reason").value.trim();
+      let nameVal = document.getElementById("studentName").value.trim();
+      let usnVal = document.getElementById("usn").value.trim();
+      let semVal = document.getElementById("sem").value;
+      let branchVal = document.getElementById("branch").value;
+
+      if (!toVal || !dateVal || !sDate || !eDate ||
+          !reasonVal || !nameVal || !usnVal || !semVal || !branchVal) {
+        alert("Please fill all fields");
+        return;
+      }
+
+      let start = new Date(sDate);
+      let end = new Date(eDate);
+      if (end < start) {
+        alert("End date cannot be before start date");
+        return;
+      }
+
+      let days = Math.ceil((end - start) / (1000*60*60*24)) + 1;
+      document.getElementById("letterWrapper").style.display = "block";
+
+      document.getElementById("letterBox").innerText = `
+From:
+${nameVal}
+${usnVal}, Sem ${semVal}
+${branchVal}
+
+To:
+The ${toVal}
+Yenepoya Institute of Technology
+Moodbidri – 574225
+
+Date: ${dateVal}
+
+Subject: Request for Leave
+
+Respected Sir/Madam,
+
+I hope this letter finds you well. I am writing to respectfully request leave for ${days} day(s), from ${sDate} to ${eDate}, due to ${reasonVal}.
+
+I assure you that I will complete all academic work, assignments, and assessments that I may miss during the mentioned period.
+
+Thanking you.
+
+Yours obediently,
+${nameVal}
+`;
+    }
+
+    function downloadImage() {
+      html2canvas(document.getElementById("letterBox")).then(canvas => {
+        let link = document.createElement("a");
+        link.download = "Leave_Letter.png";
+        link.href = canvas.toDataURL();
+        link.click();
+      });
+    }
+  </script>
+
+</body>
+</html>
